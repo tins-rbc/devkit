@@ -14,8 +14,32 @@ something different, follow the project.
   they reply `confirm`. "ok", "yes" or "go ahead" is not approval: ask again or revise the plan.
 - A `confirm` covers only the plan it answered. Changed or extra scope needs a new plan and a new
   `confirm`.
-- Start every reply about the backend with its type: **Implementation** if code was written or
-  changed, otherwise **Planning**.
+
+## Reply format (every reply)
+
+Start every reply with its type: **Implementation** if code was written or changed, otherwise
+**Planning**. End every reply, including answers to questions, with a summary in these two tables:
+
+| File | Action | Change |
+|---|---|---|
+| `path/to/file.py` | create, edit or delete | what changes, in a few words |
+
+| Type | Name | Used for | Status |
+|---|---|---|---|
+| Skill | `api-kit:add-endpoint` | steps and templates | used |
+| Tool | Bash | ruff and import check | planned |
+
+- In a **Planning** reply, title the summary **Going to change**. List the files, skills and tools
+  you expect to use after `confirm` as `planned`, and those already used as `used`.
+- In an **Implementation** reply, title it **Changed**. List what was really changed and used. For
+  commands, the status is `passed` or `failed`. Below the tables, point out anything that differs
+  from the plan.
+- List every changed file, including `__init__.py` files and generated ones. Check with
+  `git status` instead of relying on memory.
+- If no files change, write `Files: none` instead of the first table. If no skills or tools were
+  used or planned, write `Skills and tools: none` instead of the second. Files that were only read
+  go in the second table, under the tool that read them.
+- When asking for `confirm`, put that request after the tables, as the last line.
 
 ## Use the matching skill
 
