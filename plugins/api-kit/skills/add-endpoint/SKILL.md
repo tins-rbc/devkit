@@ -101,13 +101,17 @@ from math import ceil
             search or None, offset=(page - 1) * page_size, limit=page_size
         )
         return ListProductsResponse(
-            items=[ListProductsItem.model_validate(row) for row in rows],
+            items=rows,
             total=total,
             page=page,
             page_size=page_size,
             total_pages=ceil(total / page_size),
         )
 ```
+
+Return the response schema and pass `rows` to it directly. Don't loop over them or call
+`model_validate` on each one: Pydantic converts the whole list, because `ListProductsItem` has
+`from_attributes=True`.
 
 Route:
 
