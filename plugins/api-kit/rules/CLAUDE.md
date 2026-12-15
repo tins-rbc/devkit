@@ -17,6 +17,20 @@ something different, follow the project.
 - Start every reply about the backend with its type: **Implementation** if code was written or
   changed, otherwise **Planning**.
 
+## Use the matching skill
+
+When a request matches a row, load that skill with the Skill tool before planning or writing code,
+even if the user didn't name it. Prefer it over a similar skill from elsewhere.
+
+| The user wants to | Skill |
+|---|---|
+| Add a new resource or CRUD API | `api-kit:add-feature` |
+| Add an endpoint to an existing feature | `api-kit:add-endpoint` |
+| Add or change a table, column or migration, without endpoints | `api-kit:add-model` |
+| Receive a webhook from a provider | `api-kit:add-webhook` |
+| Add a `uv run <name>` command | `api-kit:add-command` |
+| Check or review backend code against the rules | `api-kit:check-api` |
+
 ## Layers
 
 ```
