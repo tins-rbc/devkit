@@ -1,0 +1,6 @@
+{
+  "name": "api-kit",
+  "description": "Rules and skills for layered FastAPI + SQLAlchemy backends (router, service, repository)",
+  "author": { "name": "Tins Joseph" },
+  "license": "MIT"
+}

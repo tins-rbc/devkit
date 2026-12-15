@@ -1,0 +1,12 @@
+{
+  "name": "devkit",
+  "description": "Personal collection of Claude Code plugins",
+  "owner": { "name": "Tins Joseph" },
+  "plugins": [
+    {
+      "name": "api-kit",
+      "source": "./plugins/api-kit",
+      "description": "Rules and skills for layered FastAPI + SQLAlchemy backends (router, service, repository)"
+    }
+  ]
+}
