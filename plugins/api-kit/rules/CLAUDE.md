@@ -53,7 +53,15 @@ even if the user didn't name it. Prefer it over a similar skill from elsewhere.
 | Add or change a table, column or migration, without endpoints | `api-kit:add-model` |
 | Receive a webhook from a provider | `api-kit:add-webhook` |
 | Add a `uv run <name>` command | `api-kit:add-command` |
-| Check or review backend code against the rules | `api-kit:check-api` |
+
+To review backend code, use the `api-kit:api-reviewer` agent instead of a skill:
+
+- when the user asks to review or check backend changes or a feature
+- before committing backend changes the user asked to commit
+
+After finishing a backend feature or endpoint, suggest the review in one line. Don't start it
+without being asked. Show the user the agent's full report. Fixing what it found needs a plan and
+`confirm`.
 
 ## Layers
 
