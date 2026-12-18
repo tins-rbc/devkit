@@ -53,6 +53,7 @@ even if the user didn't name it. Prefer it over a similar skill from elsewhere.
 | Add or change a table, column or migration, without endpoints | `api-kit:add-model` |
 | Receive a webhook from a provider | `api-kit:add-webhook` |
 | Add a `uv run <name>` command | `api-kit:add-command` |
+| Create or start a branch for a feature or FEAT id | `api-kit:create-branch` |
 
 To review backend code, use the `api-kit:api-reviewer` agent instead of a skill:
 
@@ -62,6 +63,36 @@ To review backend code, use the `api-kit:api-reviewer` agent instead of a skill:
 After finishing a backend feature or endpoint, suggest the review in one line. Don't start it
 without being asked. Show the user the agent's full report. Fixing what it found needs a plan and
 `confirm`.
+
+## Git branches
+
+These apply in repos that have a `development` branch.
+
+```
+feature/FEAT-<id>-<title> -> development -> uat -> main -> tag
+```
+
+| Into | Only from |
+|---|---|
+| `development` | `feature/*` branches, by pull request |
+| `uat` | `development` |
+| `main` | `uat`, then tag the merge commit and push the tag |
+
+Before every git command, check it against these rules. If it breaks one, don't run it: say which
+rule and what to do instead.
+
+- Never commit, reset or rebase on `development`, `uat` or `main`. Work on a feature branch; create
+  one with `api-kit:create-branch`.
+- Never push directly to, or delete, `development`, `uat` or `main`. Changes reach them by pull
+  request. `git push` while on one of them counts too.
+- Never force push (`--force`, `-f`, `--force-with-lease`, `+branch`), and never `push --all` or
+  `--mirror`.
+- Never merge a feature branch into `uat` or `main`, or `development` into `main`.
+- To update a feature branch, merge in `origin/development`. Don't rebase a pushed branch.
+- Start commit messages with the feature id: `FEAT-123: add patient search endpoint`.
+- Ask before every push, merge or tag.
+- If the user asks for something these rules forbid, explain the rule and let them run it
+  themselves.
 
 ## Layers
 

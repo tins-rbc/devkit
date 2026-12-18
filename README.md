@@ -6,7 +6,7 @@ A Claude Code plugin marketplace.
 
 | Plugin | What it does |
 |---|---|
-| `api-kit` | Rules and skills for layered FastAPI + SQLAlchemy backends. Skills: `add-feature`, `add-endpoint`, `add-model`, `add-webhook`, `add-command`. Agent: `api-reviewer` |
+| `api-kit` | Rules and skills for layered FastAPI + SQLAlchemy backends. Skills: `add-feature`, `add-endpoint`, `add-model`, `add-webhook`, `add-command`, `create-branch`. Agent: `api-reviewer` |
 
 ## Layout
 

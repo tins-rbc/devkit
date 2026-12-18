@@ -17,6 +17,7 @@ Rules and skills for layered FastAPI + SQLAlchemy backends (router, service, rep
 | `/api-kit:add-model` | Adds or changes a table and picks a safe migration |
 | `/api-kit:add-webhook` | Adds a provider webhook with a signature check |
 | `/api-kit:add-command` | Adds a `uv run <name>` command |
+| `/api-kit:create-branch` | Creates `feature/FEAT-<id>-<title>` from the latest `development` |
 
 ## Agents
 
@@ -26,7 +27,8 @@ Rules and skills for layered FastAPI + SQLAlchemy backends (router, service, rep
 
 ## Rules
 
-`rules/CLAUDE.md` is loaded at the start of every chat by `hooks/`, but only in projects whose
+`rules/CLAUDE.md` holds the layer and code rules, the reply format and the git branch flow
+(`development -> uat -> main`). It is loaded at the start of every chat by `hooks/`, but only in projects whose
 `pyproject.toml` mentions FastAPI.
 
 ## Layout
