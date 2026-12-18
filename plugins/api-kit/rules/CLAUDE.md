@@ -90,6 +90,8 @@ rule and what to do instead.
 - Never merge a feature branch into `uat` or `main`, or `development` into `main`.
 - To update a feature branch, merge in `origin/development`. Don't rebase a pushed branch.
 - Start commit messages with the feature id: `FEAT-123: add patient search endpoint`.
+- Before creating any branch, show its full name and the branch it starts from, and wait for the
+  user to type `confirm`.
 - Ask before every push, merge or tag.
 - If the user asks for something these rules forbid, explain the rule and let them run it
   themselves.

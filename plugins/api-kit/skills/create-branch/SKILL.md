@@ -38,8 +38,22 @@ feature/FEAT-<id>-<title> -> development -> uat -> main -> tag
    flow.
 3. Check the id isn't used yet: `git branch -a --list "*FEAT-<id>-*"`. If it is, stop and name the
    branch that has it.
-4. Show the branch name and its base, `origin/development`, and wait for the user to type
-   `confirm`.
+4. Ask for confirmation, and stop until the user answers. Always use this message, with the exact
+   name filled in:
+
+   ```
+   Branch to create:
+
+   | Branch | From |
+   |---|---|
+   | `feature/FEAT-123-add-patient-search` | `origin/development` |
+
+   Type `confirm` to create it, or tell me a different name.
+   ```
+
+   - Only `confirm` approves it. "ok", "yes" or "go ahead" is not approval: ask again.
+   - If the user gives a different name or title, apply the name rules above and ask again with
+     the new name.
 5. Run `git switch -c feature/FEAT-<id>-<title> origin/development`.
 6. Ask before pushing. On yes: `git push -u origin feature/FEAT-<id>-<title>`.
 
@@ -48,6 +62,7 @@ feature/FEAT-<id>-<title> -> development -> uat -> main -> tag
 - Create a feature branch from uat, main or another feature branch.
 - Commit on development, uat or main.
 - Push without asking.
+- Create a branch without the user typing `confirm` for that exact name.
 
 ## Done when
 
